@@ -16,4 +16,5 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.kotlin.android) apply false
     id("org.jetbrains.compose") version libs.versions.compose.version.get() apply false
+    alias(libs.plugins.kspGoogle) apply false
 }

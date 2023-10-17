@@ -37,6 +37,9 @@ android {
 dependencies {
     implementation(project(":common"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.koinAnnotations)
+    implementation(libs.koinAndroid)
+
 }
 
 tasks.register("BuildAndRun") {

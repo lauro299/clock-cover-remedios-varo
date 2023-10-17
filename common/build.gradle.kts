@@ -2,10 +2,15 @@ plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
     id("com.android.library")
+    alias(libs.plugins.kspGoogle)
 }
 
 group = "com.example"
 version = "1.0-SNAPSHOT"
+
+ksp {
+    arg("KOIN_CONFIG_CHECK", "true")
+}
 
 @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
 kotlin {
@@ -29,12 +34,15 @@ kotlin {
                 api(compose.material3)
                 implementation(libs.ktor.core)
                 implementation(libs.koinCore)
+                implementation(libs.koinAnnotations)
+                api(libs.koinCompose)
             }
         }
 
         val commonTest by getting {
             dependencies {
                 implementation(kotlin("test"))
+                implementation(libs.koinTest)
             }
         }
 
@@ -70,4 +78,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+}
+dependencies {
+    add("kspCommonMainMetadata", "io.insert-koin:koin-ksp-compiler:${libs.versions.koinKsp.get()}")
+    add("kspDesktop", "io.insert-koin:koin-ksp-compiler:${libs.versions.koinKsp.get()}")
+    add("kspAndroid", "io.insert-koin:koin-ksp-compiler:${libs.versions.koinKsp.get()}")
+    // add("kspDesktop", libs.koin.ksp)
 }

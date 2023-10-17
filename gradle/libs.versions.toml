@@ -4,16 +4,26 @@ agp-version = "7.3.0"
 compose-version = "1.5.0"
 ktor-version = "2.3.4"
 koin-version = "3.4.0"
+koinKsp = "1.3.0"
+koinAnnotation = "1.2.2"
+koinCompose = "1.0.3"
+kspGoogle = "1.9.0-1.0.13"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp.version" }
 android-library = { id = "com.android.library", version.ref = "agp.version" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin.version" }
+kspGoogle = { id = "com.google.devtools.ksp", version.ref = "kspGoogle" }
 
 [libraries]
 ktor-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor.version" }
 ktor-jvm = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor.version" }
 koinCore = { module = "io.insert-koin:koin-core", version.ref = "koin.version" }
+koinKspCompiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koinKsp" }
+koinAnnotations = { module = "io.insert-koin:koin-annotations", version.ref = "koinAnnotation" }
+koinCompose = { module = "io.insert-koin:koin-compose", version.ref = "koinCompose" }
+koinTest= { module = "io.insert-koin:koin-test", version.ref = "koin.version" }
+koinAndroid = { module = "io.insert-koin:koin-android", version.ref = "koin.version" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version = "1.6.1" }
 androidx-core = { module = "androidx.core:core-ktx", version = "1.10.1" }
 androidx-activity-compose = "androidx.activity:activity-compose:1.7.2"
