@@ -1,4 +1,4 @@
-package com.example.common.di.utils
+package com.example.common.utils
 
 public interface Plugin<T> {
     public fun configure(): T
