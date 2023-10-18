@@ -3,14 +3,16 @@ plugins {
     id("org.jetbrains.compose")
     id("com.android.library")
     alias(libs.plugins.kspGoogle)
+    alias(libs.plugins.kotlin.serialization)
+    id("kotlin-parcelize")
 }
 
 group = "com.example"
 version = "1.0-SNAPSHOT"
 
-ksp {
-    arg("KOIN_CONFIG_CHECK", "true")
-}
+//ksp {
+    //arg("KOIN_CONFIG_CHECK", "true")
+//}
 
 @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
 kotlin {
@@ -36,6 +38,10 @@ kotlin {
                 implementation(libs.koinCore)
                 implementation(libs.koinAnnotations)
                 api(libs.koinCompose)
+                implementation(libs.decompose)
+                implementation(libs.lifecycle.essentlyArkivanov)
+                implementation(libs.decompose.composeJetbrains)
+                implementation(libs.kotlin.serialization.json)
             }
         }
 
@@ -51,6 +57,8 @@ kotlin {
                 api(libs.androidx.appcompat)
                 api(libs.androidx.core)
                 implementation(libs.ktor.jvm)
+                implementation(libs.decompose.composeJetbrains)
+                implementation(libs.decompose)
             }
         }
 

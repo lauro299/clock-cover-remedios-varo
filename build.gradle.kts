@@ -15,6 +15,8 @@ plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
     id("org.jetbrains.compose") version libs.versions.compose.version.get() apply false
     alias(libs.plugins.kspGoogle) apply false
+    alias(libs.plugins.parcelize.arkivanov) apply false
 }

@@ -39,6 +39,8 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.koinAnnotations)
     implementation(libs.koinAndroid)
+    implementation(libs.decompose.composeJetbrains)
+    implementation(libs.decompose)
 
 }
 
