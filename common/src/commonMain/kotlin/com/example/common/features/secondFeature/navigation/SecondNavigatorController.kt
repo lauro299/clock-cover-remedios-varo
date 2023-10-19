@@ -1,4 +1,4 @@
-package com.example.common.features.simpleFeature.navigation
+package com.example.common.features.secondFeature.navigation
 
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
@@ -18,7 +18,7 @@ public class SecondNavigatorController(componentContext: ComponentContext) : Com
         initialConfiguration = SecondScreenDestination.Home,
         handleBackButton = true,
         childFactory = ::child,
-        key = "SimpleRootNavigation"
+        key = "SecondRootNavigation"
     )
 
     public val stack: Value<ChildStack<SecondScreenDestination, SecondScreenDestination>> = _stack
