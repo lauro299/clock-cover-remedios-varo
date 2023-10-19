@@ -10,7 +10,7 @@ import org.koin.compose.koinInject
 import org.koin.core.qualifier.named
 
 @Composable
-public fun HomeComponent(modifier: Modifier = Modifier, goTo: () -> Unit) {
+public fun HomeScreen(modifier: Modifier = Modifier, goTo: () -> Unit) {
     val di = koinInject<String>(qualifier = named("di"))
     Column(modifier) {
         Text(text = getPlatformName())

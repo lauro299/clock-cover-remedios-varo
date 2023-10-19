@@ -13,8 +13,8 @@ import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.parcelable.Parcelable
 import com.arkivanov.essenty.parcelable.Parcelize
-import com.example.common.features.simpleFeature.ui.HomeComponent
-import com.example.common.features.simpleFeature.ui.SettingsComponent
+import com.example.common.features.simpleFeature.ui.HomeScreen
+import com.example.common.features.simpleFeature.ui.SettingsScreen
 import com.example.common.navigation.NavigationBind
 import com.example.common.navigation.NavigatorWrapper
 import com.example.common.navigation.ScreenDestination
@@ -35,12 +35,12 @@ public class SimpleRootNavigationBind(private val componentContext: ComponentCon
         Children(stack=nav.stack, modifier=modifier){
             when(it.instance) {
                 SimpleScreenDestination.Home -> {
-                    HomeComponent {
+                    HomeScreen {
                         nav.navigateTo(SimpleScreenDestination.Settings)
                     }
                 }
                 SimpleScreenDestination.Settings -> {
-                    SettingsComponent {
+                    SettingsScreen {
                         nav.goBack()
                     }
                 }

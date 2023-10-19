@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-public fun SettingsComponent(modifier: Modifier = Modifier, goBack: () -> Unit) {
+public fun SettingsScreen(modifier: Modifier = Modifier, goBack: () -> Unit) {
     Column(modifier) {
         Text("Settings component")
         Button(onClick = { goBack() }) {
