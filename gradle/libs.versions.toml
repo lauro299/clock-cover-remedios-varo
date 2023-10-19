@@ -1,0 +1,49 @@
+[versions]
+kotlin-version = "1.9.0"
+kotlin-datetime = "0.4.0"
+kotlin-serialization = "1.5.1"
+kotlin-coroutine = "1.7.1"
+agp-version = "7.3.0"
+compose-version = "1.5.1"
+ktor-version = "2.3.4"
+koin-version = "3.4.0"
+koinKsp = "1.3.0"
+koinAnnotation = "1.2.2"
+koinCompose = "1.0.3"
+kspGoogle = "1.9.0-1.0.13"
+# Decompose
+parcelize-arkivanov = "0.2.1"
+essently-arkivanov = "1.2.0"
+decompose-arkivanov = "2.0.0-compose-experimental-alpha-02"
+decompose-extension = "2.0.0-compose-experimental-alpha-02"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp.version" }
+android-library = { id = "com.android.library", version.ref = "agp.version" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin.version" }
+kspGoogle = { id = "com.google.devtools.ksp", version.ref = "kspGoogle" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin.version" }
+parcelize-arkivanov = { id = "com.arkivanov.parcelize.darwin", version.ref = "parcelize-arkivanov" }
+
+[libraries]
+ktor-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor.version" }
+ktor-jvm = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor.version" }
+koinCore = { module = "io.insert-koin:koin-core", version.ref = "koin.version" }
+koinKspCompiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koinKsp" }
+koinAnnotations = { module = "io.insert-koin:koin-annotations", version.ref = "koinAnnotation" }
+koinCompose = { module = "io.insert-koin:koin-compose", version.ref = "koinCompose" }
+koinTest = { module = "io.insert-koin:koin-test", version.ref = "koin.version" }
+koinAndroid = { module = "io.insert-koin:koin-android", version.ref = "koin.version" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version = "1.6.1" }
+androidx-core = { module = "androidx.core:core-ktx", version = "1.10.1" }
+androidx-activity-compose = "androidx.activity:activity-compose:1.7.2"
+#Decompose
+parcelize-arkivanov = { module = "com.arkivanov.parcelize.darwin:runtime", version.ref = "parcelize-arkivanov" }
+lifecycle-essentlyArkivanov = { module = "com.arkivanov.essenty:lifecycle", version.ref = "essently-arkivanov" }
+decompose = { module = "com.arkivanov.decompose:decompose", version.ref = "decompose-arkivanov" }
+decompose-composeJetbrains = { module = "com.arkivanov.decompose:extensions-compose-jetbrains", version.ref = "decompose-arkivanov" }
+#Kotlin
+kotlin-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlin-serialization" }
+kotlin-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlin-serialization" }
+kotlin-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlin-datetime" }
+kotlin-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutine" }
