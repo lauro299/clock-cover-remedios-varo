@@ -8,10 +8,10 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.value.Value
-import com.example.common.navigation.NavigatorWrapper
+import com.example.common.navigation.NavigatorController
 
 public class SimpleNavigatorController(componentContext: ComponentContext) : ComponentContext by componentContext,
-    NavigatorWrapper<SimpleScreenDestination> {
+    NavigatorController<SimpleScreenDestination> {
     private val navigation = StackNavigation<SimpleScreenDestination>()
     private val _stack = childStack<SimpleScreenDestination, SimpleScreenDestination>(
         source = navigation,
