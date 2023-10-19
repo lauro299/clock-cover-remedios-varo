@@ -49,6 +49,9 @@ kotlin {
             dependencies {
                 implementation(kotlin("test"))
                 implementation(libs.koinTest)
+                //implementation(compose("org.jetbrains.compose.ui:ui-test-junit4"))
+                implementation(compose.desktop.uiTestJUnit4)
+                implementation(compose.desktop.currentOs)
             }
         }
 
