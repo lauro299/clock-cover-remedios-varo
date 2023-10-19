@@ -4,12 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.extensions.compose.jetbrains.stack.Children
+import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.essenty.parcelable.Parcelable
 import com.arkivanov.essenty.parcelable.Parcelize
 import com.example.common.features.simpleFeature.ui.HomeScreen
 import com.example.common.features.simpleFeature.ui.SettingsScreen
 import com.example.common.navigation.NavigationBind
 import com.example.common.navigation.ScreenDestination
+import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
@@ -22,7 +24,7 @@ public sealed class SimpleScreenDestination : ScreenDestination, Parcelable {
 
 @Single(binds = [NavigationBind::class])
 @Named("SimpleRootNavigation")
-public class SimpleRootNavigationBind(private val componentContext: ComponentContext) : NavigationBind {
+public class SimpleRootNavigationBind(@InjectedParam private val componentContext: ComponentContext) : NavigationBind {
     @Composable
     override operator fun invoke(modifier: Modifier) {
         val nav = SimpleNavigatorController(componentContext)

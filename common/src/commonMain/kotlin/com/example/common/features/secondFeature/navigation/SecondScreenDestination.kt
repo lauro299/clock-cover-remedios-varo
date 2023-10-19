@@ -1,4 +1,4 @@
-package com.example.common.features.simpleFeature.navigation
+package com.example.common.features.secondFeature.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -10,6 +10,7 @@ import com.example.common.features.secondFeature.ui.SecondHomeScreen
 import com.example.common.features.secondFeature.ui.SecondSettingsScreen
 import com.example.common.navigation.NavigationBind
 import com.example.common.navigation.ScreenDestination
+import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
@@ -23,19 +24,18 @@ public sealed class SecondScreenDestination : ScreenDestination, Parcelable {
 
 @Single(binds = [NavigationBind::class])
 @Named("SecondRootNavigation")
-public class SecondRootNavigationBind(private val componentContext: ComponentContext) : NavigationBind {
+public class SecondRootNavigationBind(@InjectedParam private val componentContext: ComponentContext) : NavigationBind {
     @Composable
     override operator fun invoke(modifier: Modifier) {
-        val nav = SimpleNavigatorController(componentContext)
+        val nav = SecondNavigatorController(componentContext)
         Children(stack = nav.stack, modifier = modifier) {
             when (it.instance) {
-                SimpleScreenDestination.Home -> {
+                SecondScreenDestination.Home -> {
                     SecondHomeScreen {
-                        nav.navigateTo(SimpleScreenDestination.Settings)
+                        nav.navigateTo(SecondScreenDestination.Settings)
                     }
                 }
-
-                SimpleScreenDestination.Settings -> {
+                SecondScreenDestination.Settings -> {
                     SecondSettingsScreen {
                         nav.goBack()
                     }
