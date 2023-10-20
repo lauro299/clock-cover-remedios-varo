@@ -4,12 +4,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.extensions.compose.jetbrains.stack.Children
+import com.arkivanov.decompose.router.stack.pop
+import com.arkivanov.decompose.router.stack.push
+import com.arkivanov.decompose.router.stack.replaceCurrent
 import com.arkivanov.essenty.parcelable.Parcelable
 import com.arkivanov.essenty.parcelable.Parcelize
 import com.example.common.features.secondFeature.ui.SecondHomeScreen
 import com.example.common.features.secondFeature.ui.SecondSettingsScreen
 import com.example.common.navigation.NavigationBind
 import com.example.common.navigation.ScreenDestination
+import io.github.xxfast.decompose.router.Router
+import io.github.xxfast.decompose.router.content.RoutedContent
+import io.github.xxfast.decompose.router.rememberRouter
 import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
@@ -24,20 +30,23 @@ public sealed class SecondScreenDestination : ScreenDestination, Parcelable {
 
 @Single(binds = [NavigationBind::class])
 @Named("SecondRootNavigation")
-public class SecondRootNavigationBind(@InjectedParam private val componentContext: ComponentContext) : NavigationBind {
+public class SecondRootNavigationBind() : NavigationBind {
     @Composable
     override operator fun invoke(modifier: Modifier) {
-        val nav = SecondNavigatorController(componentContext)
-        Children(stack = nav.stack, modifier = modifier) {
-            when (it.instance) {
+        val router: Router<SecondScreenDestination> = rememberRouter(
+            handleBackButton = true,
+            type= SecondScreenDestination::class
+        ){ listOf(SecondScreenDestination.Home) }
+        RoutedContent(router= router){
+            when (it) {
                 SecondScreenDestination.Home -> {
                     SecondHomeScreen {
-                        nav.navigateTo(SecondScreenDestination.Settings)
+                        router.push(SecondScreenDestination.Settings)
                     }
                 }
                 SecondScreenDestination.Settings -> {
                     SecondSettingsScreen {
-                        nav.goBack()
+                        router.pop()
                     }
                 }
             }
