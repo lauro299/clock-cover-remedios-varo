@@ -122,7 +122,7 @@ public class LandingNavigatorController(componentContext: ComponentContext) : Co
     }
 
     override fun goTo(destination: LandingScreenDestination) {
-        navigation.replaceCurrent(destination)
+        navigation.replaceAll(destination)
     }
 }
 
