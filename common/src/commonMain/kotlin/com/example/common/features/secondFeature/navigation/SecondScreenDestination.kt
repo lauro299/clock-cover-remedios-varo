@@ -24,7 +24,10 @@ public sealed class SecondScreenDestination : ScreenDestination, Parcelable {
 
 @Single(binds = [NavigationBind::class])
 @Named("SecondRootNavigation")
-public class SecondRootNavigationBind(@InjectedParam private val componentContext: ComponentContext) : NavigationBind {
+public class SecondRootNavigationBind(
+    @InjectedParam private val componentContext: ComponentContext,
+    private val nav: SecondNavigatorController = SecondNavigatorController(componentContext)
+) : NavigationBind {
     @Composable
     override operator fun invoke(modifier: Modifier) {
         val nav = SecondNavigatorController(componentContext)
@@ -35,6 +38,7 @@ public class SecondRootNavigationBind(@InjectedParam private val componentContex
                         nav.navigateTo(SecondScreenDestination.Settings)
                     }
                 }
+
                 SecondScreenDestination.Settings -> {
                     SecondSettingsScreen {
                         nav.goBack()

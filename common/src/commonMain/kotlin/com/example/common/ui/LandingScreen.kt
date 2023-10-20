@@ -18,10 +18,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.extensions.compose.jetbrains.stack.Children
+import com.arkivanov.decompose.extensions.compose.jetbrains.stack.animation.fade
+import com.arkivanov.decompose.extensions.compose.jetbrains.stack.animation.plus
+import com.arkivanov.decompose.extensions.compose.jetbrains.stack.animation.scale
+import com.arkivanov.decompose.extensions.compose.jetbrains.stack.animation.stackAnimation
+import com.arkivanov.decompose.extensions.compose.jetbrains.subscribeAsState
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
-import com.arkivanov.decompose.router.children.ChildNavState
-import com.arkivanov.decompose.router.stack.bringToFront
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
@@ -32,7 +35,6 @@ import com.arkivanov.essenty.parcelable.Parcelable
 import com.arkivanov.essenty.parcelable.Parcelize
 import com.example.common.navigation.NavigationBind
 import com.example.common.navigation.NavigatorController
-import io.ktor.http.*
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import org.koin.core.qualifier.named
@@ -40,12 +42,13 @@ import org.koin.core.qualifier.named
 @Composable
 public fun LandingScreen(
     componentContext: ComponentContext = koinInject(),
-    feature1: NavigationBind = koinInject(qualifier = named("SimpleRootNavigation")) { parametersOf(componentContext) },
+    nav: LandingNavigatorController = LandingNavigatorController(componentContext),
+    feature1: NavigationBind = koinInject(qualifier = named("SimpleRootNavigation")),
     feature2: NavigationBind = koinInject(qualifier = named("SecondRootNavigation")) { parametersOf(componentContext) },
 ) {
-    val nav = LandingNavigatorController(componentContext)
+    val stack by nav.stack.subscribeAsState()
     //var feature by remember { mutableStateOf(feature1) }
-    var toFeature1 by rememberSaveable{ mutableStateOf(true)}
+    var toFeature1 by rememberSaveable { mutableStateOf(true) }
     Scaffold(
         bottomBar = {
             BottomAppBar {
@@ -76,8 +79,11 @@ public fun LandingScreen(
             }
         }
     ) {
-        //feature(modifier = Modifier.fillMaxSize())
-        Children(stack = nav.stack, modifier = Modifier.fillMaxSize()) {
+        Children(
+            stack = stack,
+            modifier = Modifier.fillMaxSize(),
+            animation = stackAnimation(fade() + scale())
+        ) {
             when (it.instance) {
                 LandingScreenDestination.Feature1 -> {
                     feature1(modifier = Modifier.fillMaxSize())
@@ -90,13 +96,12 @@ public fun LandingScreen(
     }
 }
 
-internal class LandingNavigatorController(componentContext: ComponentContext) : ComponentContext by componentContext,
+public class LandingNavigatorController(componentContext: ComponentContext) : ComponentContext by componentContext,
     NavigatorController<LandingScreenDestination> {
     private val navigation = StackNavigation<LandingScreenDestination>()
     private val _stack = childStack<LandingScreenDestination, LandingScreenDestination>(
         source = navigation,
         initialConfiguration = LandingScreenDestination.Feature1,
-        handleBackButton = true,
         childFactory = ::child,
         key = "LandingRootNavigation"
     )
@@ -117,7 +122,7 @@ internal class LandingNavigatorController(componentContext: ComponentContext) : 
     }
 
     override fun goTo(destination: LandingScreenDestination) {
-        navigation.replaceAll(destination)
+        navigation.replaceCurrent(destination)
     }
 }
 
