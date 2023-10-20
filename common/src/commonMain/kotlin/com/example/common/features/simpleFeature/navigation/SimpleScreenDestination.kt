@@ -1,6 +1,9 @@
 package com.example.common.features.simpleFeature.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.extensions.compose.jetbrains.stack.Children
@@ -13,6 +16,8 @@ import com.example.common.features.simpleFeature.ui.HomeScreen
 import com.example.common.features.simpleFeature.ui.SettingsScreen
 import com.example.common.navigation.NavigationBind
 import com.example.common.navigation.ScreenDestination
+import com.example.common.navigation.decompose.di.rememberRouterNavigator
+import com.example.common.navigation.decompose.di.toLocalNavigator
 import io.github.xxfast.decompose.router.Router
 import io.github.xxfast.decompose.router.content.RoutedContent
 import io.github.xxfast.decompose.router.rememberRouter
@@ -32,23 +37,22 @@ public sealed class SimpleScreenDestination : ScreenDestination, Parcelable {
 public class SimpleRootNavigationBind() : NavigationBind {
     @Composable
     override operator fun invoke(modifier: Modifier) {
-        val router: Router<SimpleScreenDestination> = rememberRouter(
+        val (router, navigator) = rememberRouterNavigator(
             type = SimpleScreenDestination::class,
+            initialStack = { listOf(SimpleScreenDestination.Home) },
             handleBackButton = true
-        ) {
-            listOf(SimpleScreenDestination.Home)
-        }
+        )
         RoutedContent(router = router) {
             when (it) {
                 SimpleScreenDestination.Home -> {
                     HomeScreen {
-                        router.push(SimpleScreenDestination.Settings)
+                        navigator.navigateTo(SimpleScreenDestination.Settings)
                     }
                 }
 
                 SimpleScreenDestination.Settings -> {
                     SettingsScreen {
-                        router.pop()
+                        navigator.goBack()
                     }
                 }
             }
