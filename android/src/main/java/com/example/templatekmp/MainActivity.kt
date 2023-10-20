@@ -28,6 +28,7 @@ class MainActivity : AppCompatActivity() {
     init {
         loadKoinModules(decomposeConfig)
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {

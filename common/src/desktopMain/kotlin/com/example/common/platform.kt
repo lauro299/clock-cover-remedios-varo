@@ -10,8 +10,5 @@ public actual fun getPlatformName(): String {
 
 @Composable
 public fun UIShow() {
-    startKoin {
-        modules(configDiModule())
-    }
     App()
 }
