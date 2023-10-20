@@ -38,10 +38,11 @@ kotlin {
                 implementation(libs.koinCore)
                 implementation(libs.koinAnnotations)
                 api(libs.koinCompose)
-                implementation(libs.decompose)
-                implementation(libs.lifecycle.essentlyArkivanov)
-                implementation(libs.decompose.composeJetbrains)
-                implementation(libs.kotlin.serialization.json)
+                api(libs.decompose)
+                api(libs.decompose.router)
+                api(libs.lifecycle.essentlyArkivanov)
+                api(libs.decompose.composeJetbrains)
+                api(libs.kotlin.serialization.json)
             }
         }
 

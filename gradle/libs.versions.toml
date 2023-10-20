@@ -16,6 +16,7 @@ parcelize-arkivanov = "0.2.1"
 essently-arkivanov = "1.2.0"
 decompose-arkivanov = "2.0.0-compose-experimental-alpha-02"
 decompose-extension = "2.0.0-compose-experimental-alpha-02"
+decompose-router = "0.5.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp.version" }
@@ -42,6 +43,8 @@ parcelize-arkivanov = { module = "com.arkivanov.parcelize.darwin:runtime", versi
 lifecycle-essentlyArkivanov = { module = "com.arkivanov.essenty:lifecycle", version.ref = "essently-arkivanov" }
 decompose = { module = "com.arkivanov.decompose:decompose", version.ref = "decompose-arkivanov" }
 decompose-composeJetbrains = { module = "com.arkivanov.decompose:extensions-compose-jetbrains", version.ref = "decompose-arkivanov" }
+decompose-router = { module = "io.github.xxfast:decompose-router", version.ref = "decompose-router" }
+decompose-router-wear = { module = "io.github.xxfast:decompose-router-wear", version.ref = "decompose-router" }
 #Kotlin
 kotlin-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlin-serialization" }
 kotlin-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlin-serialization" }
