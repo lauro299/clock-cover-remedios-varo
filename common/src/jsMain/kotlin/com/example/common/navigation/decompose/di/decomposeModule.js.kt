@@ -8,8 +8,9 @@ import org.koin.core.annotation.Singleton
 
 public actual class DecomposeConfig
 
-@Single(binds = [RouterContext::class])
-public fun routerContext(lifecycle: Lifecycle): RouterContext = RouterContext(lifecycle)
 
-@Singleton(binds = [Lifecycle::class, LifecycleRegistry::class])
-internal fun createLyfecycle() = LifecycleRegistry()
+//@Single(binds = [RouterContext::class])
+//public fun routerContext(lifecycle: Lifecycle): RouterContext = RouterContext(lifecycle)
+
+//@Singleton(binds = [Lifecycle::class, LifecycleRegistry::class])
+//internal fun createLyfecycle() = LifecycleRegistry()

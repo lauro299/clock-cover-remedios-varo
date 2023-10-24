@@ -16,6 +16,7 @@ kotlin {
         val jsMain by getting {
             dependencies {
                 implementation(project(":common"))
+                implementation(libs.decompose.router)
             }
         }
     }
