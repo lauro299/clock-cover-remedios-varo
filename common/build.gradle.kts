@@ -46,6 +46,7 @@ kotlin {
                 api(libs.lifecycle.essentlyArkivanov)
                 api(libs.decompose.composeJetbrains)
                 api(libs.kotlin.serialization.json)
+                api(libs.compose.material3WindowSize)
             }
         }
 
