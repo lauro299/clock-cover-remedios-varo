@@ -3,7 +3,6 @@ package com.example.common
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
-import androidx.compose.material3.windowsizeclass.WindowSizeClass
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
@@ -20,7 +19,7 @@ internal fun App(
 ) {
     val windowSizeClass = calculateWindowSizeClass()
     Column {
-        when(windowSizeClass.widthSizeClass){
+        when (windowSizeClass.widthSizeClass) {
             WindowWidthSizeClass.Compact -> Text("Compact")
             WindowWidthSizeClass.Medium -> Text("Medium")
             WindowWidthSizeClass.Expanded -> Text("Expanded")
