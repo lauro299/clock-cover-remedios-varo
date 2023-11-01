@@ -26,6 +26,9 @@ kotlin {
             kotlinOptions.jvmTarget = "11"
         }
     }
+    js(IR) {
+        browser()
+    }
     sourceSets {
         val commonMain by getting {
             dependencies {
@@ -38,10 +41,12 @@ kotlin {
                 implementation(libs.koinCore)
                 implementation(libs.koinAnnotations)
                 api(libs.koinCompose)
-                implementation(libs.decompose)
-                implementation(libs.lifecycle.essentlyArkivanov)
-                implementation(libs.decompose.composeJetbrains)
-                implementation(libs.kotlin.serialization.json)
+                api(libs.decompose)
+                api(libs.decompose.router)
+                api(libs.lifecycle.essentlyArkivanov)
+                api(libs.decompose.composeJetbrains)
+                api(libs.kotlin.serialization.json)
+                api(libs.compose.material3WindowSize)
             }
         }
 
@@ -50,8 +55,8 @@ kotlin {
                 implementation(kotlin("test"))
                 implementation(libs.koinTest)
                 //implementation(compose("org.jetbrains.compose.ui:ui-test-junit4"))
-                implementation(compose.desktop.uiTestJUnit4)
-                implementation(compose.desktop.currentOs)
+                //implementation(compose.desktop.uiTestJUnit4)
+                //implementation(compose.desktop.currentOs)
             }
         }
 
@@ -73,6 +78,14 @@ kotlin {
         }
 
         val desktopTest by getting
+
+        val jsMain by getting {
+            dependencies {
+                api(compose.html.core)
+                implementation(libs.decompose)
+                implementation(libs.decompose.router)
+            }
+        }
     }
 
     explicitApi()
@@ -94,5 +107,6 @@ dependencies {
     add("kspCommonMainMetadata", "io.insert-koin:koin-ksp-compiler:${libs.versions.koinKsp.get()}")
     add("kspDesktop", "io.insert-koin:koin-ksp-compiler:${libs.versions.koinKsp.get()}")
     add("kspAndroid", "io.insert-koin:koin-ksp-compiler:${libs.versions.koinKsp.get()}")
+    add("kspJs", "io.insert-koin:koin-ksp-compiler:${libs.versions.koinKsp.get()}")
     // add("kspDesktop", libs.koin.ksp)
 }
