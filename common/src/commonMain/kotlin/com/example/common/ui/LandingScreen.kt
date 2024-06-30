@@ -16,22 +16,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.router.stack.replaceCurrent
-import com.arkivanov.essenty.parcelable.Parcelable
-import com.arkivanov.essenty.parcelable.Parcelize
 import com.example.common.navigation.NavigationBind
-import io.github.xxfast.decompose.router.Router
-import io.github.xxfast.decompose.router.content.RoutedContent
-import io.github.xxfast.decompose.router.rememberRouter
+import io.github.xxfast.decompose.router.stack.RoutedContent
+import io.github.xxfast.decompose.router.stack.Router
+import io.github.xxfast.decompose.router.stack.rememberRouter
+import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
 import org.koin.core.qualifier.named
 
 @Composable
 public fun LandingScreen(
-    feature1: NavigationBind = koinInject(qualifier = (named("SimpleRootNavigation"))),
+    feature1: NavigationBind = koinInject(qualifier = named("SimpleRootNavigation")),
     feature2: NavigationBind = koinInject(qualifier = named("SecondRootNavigation")),
 ) {
     val router: Router<LandingScreenDestination> =
-        rememberRouter(handleBackButton = true, type = LandingScreenDestination::class) {
+        rememberRouter(LandingScreenDestination::class) {
             listOf(LandingScreenDestination.Feature1)
         }
 
@@ -78,8 +77,8 @@ public fun LandingScreen(
     }
 }
 
-@Parcelize
-public sealed class LandingScreenDestination : com.example.common.navigation.ScreenDestination, Parcelable {
-    public object Feature1 : LandingScreenDestination()
-    public object Feature2 : LandingScreenDestination()
+@Serializable
+public sealed class LandingScreenDestination : com.example.common.navigation.ScreenDestination {
+    public data object Feature1 : LandingScreenDestination()
+    public data object Feature2 : LandingScreenDestination()
 }
