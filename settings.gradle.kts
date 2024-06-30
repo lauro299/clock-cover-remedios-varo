@@ -11,5 +11,5 @@ rootProject.name = "template-kmp"
 
 include(":android")
 include(":desktop")
-include(":jsApp")
+//include(":jsApp")
 include(":common")
