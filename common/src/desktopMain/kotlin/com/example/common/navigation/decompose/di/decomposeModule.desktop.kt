@@ -1,19 +1,22 @@
 package com.example.common.navigation.decompose.di
 
-import com.arkivanov.decompose.ComponentContext
-import com.arkivanov.essenty.lifecycle.Lifecycle
-import com.arkivanov.essenty.lifecycle.LifecycleRegistry
+import androidx.compose.runtime.Composable
 import io.github.xxfast.decompose.router.RouterContext
-import org.koin.core.annotation.Single
-import org.koin.core.annotation.Singleton
+import org.koin.core.module.Module
+import org.koin.dsl.module
 
-//@Singleton(binds = [ComponentContext::class])
-//public actual class DecomposeConfig(lifecycle: Lifecycle): ComponentContext by DefaultComponentContext(lifecycle)
+public actual class DecomposeConfig {
 
-public actual class DecomposeConfig()
+    @Composable
+    public operator fun invoke(rootRoute: RouterContext): Module = module {
+        single<RouterContext> { rootRoute }
+    }
 
-@Single(binds = [RouterContext::class])
-public fun routerContext(lifecycle: Lifecycle): RouterContext = RouterContext(lifecycle)
+}
 
-@Singleton(binds = [Lifecycle::class, LifecycleRegistry::class])
-internal fun createLyfecycle() = LifecycleRegistry()
+/*@Single(binds = [RouterContext::class])
+@Composable
+public fun routerContext(state: WindowState): RouterContext = defaultRouterContext(windowState = state)*/
+
+//@Singleton(binds = [Lifecycle::class, LifecycleRegistry::class])
+//internal fun createLyfecycle() = LifecycleRegistry()
