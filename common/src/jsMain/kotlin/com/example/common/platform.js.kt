@@ -10,9 +10,6 @@ public actual fun getPlatformName(): String {
 }
 
 @Composable
-public fun UIShow(router: RouterContext) {
-    startKoin {
-        modules(configDiModule())
-    }
-    App(router)
+public fun UIShow() {
+    App()
 }

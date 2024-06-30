@@ -1,6 +1,7 @@
 package com.example.common
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
@@ -18,15 +19,17 @@ internal fun App(
     router: RouterContext = koinInject<RouterContext>(),
 ) {
     val windowSizeClass = calculateWindowSizeClass()
-    Column {
-        when (windowSizeClass.widthSizeClass) {
-            WindowWidthSizeClass.Compact -> Text("Compact")
-            WindowWidthSizeClass.Medium -> Text("Medium")
-            WindowWidthSizeClass.Expanded -> Text("Expanded")
-            else -> Text("Regular")
-        }
-        CompositionLocalProvider(LocalRouterContext provides router) {
-            LandingScreen()
+    MaterialTheme {
+        Column {
+            when (windowSizeClass.widthSizeClass) {
+                WindowWidthSizeClass.Compact -> Text("Compact")
+                WindowWidthSizeClass.Medium -> Text("Medium")
+                WindowWidthSizeClass.Expanded -> Text("Expanded")
+                else -> Text("Regular")
+            }
+            CompositionLocalProvider(LocalRouterContext provides router) {
+                LandingScreen()
+            }
         }
     }
 }

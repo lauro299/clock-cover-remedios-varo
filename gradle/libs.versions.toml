@@ -5,7 +5,7 @@ kotlin-serialization = "1.6.2"
 kotlin-coroutine = "1.8.0"
 agp = "8.2.0"
 compose-version = "1.6.10"
-ktor-version = "2.3.4"
+ktor= "3.0.0-wasm2"
 koin = "3.6.0-wasm-alpha2"
 koinKsp = "1.3.0"
 koinAnnotation = "1.3.0"
@@ -32,8 +32,8 @@ compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "
 
 
 [libraries]
-ktor-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor.version" }
-ktor-jvm = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor.version" }
+ktor-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-jvm = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 koinCore = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koinKspCompiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koinKsp" }
 koinAnnotations = { module = "io.insert-koin:koin-annotations", version.ref = "koinAnnotation" }
@@ -56,4 +56,4 @@ kotlin-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializat
 kotlin-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlin-datetime" }
 kotlin-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutine" }
 #Compose
-compose-material3WindowSize = { module = "dev.chrisbanes.material3:material3-window-size-class-multiplatform", version = "0.3.1" }
+compose-material3WindowSize = { module = "dev.chrisbanes.material3:material3-window-size-class-multiplatform", version = "0.5.0" }

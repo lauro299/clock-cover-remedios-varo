@@ -1,12 +1,14 @@
 package com.example.common.navigation.decompose.di
 
-import com.arkivanov.essenty.lifecycle.Lifecycle
-import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import io.github.xxfast.decompose.router.RouterContext
-import org.koin.core.annotation.Single
-import org.koin.core.annotation.Singleton
+import org.koin.core.module.Module
+import org.koin.dsl.module
 
-public actual class DecomposeConfig
+public actual class DecomposeConfig{
+    public operator fun invoke(rootRouter: RouterContext):Module = module {
+        single<RouterContext> { rootRouter }
+    }
+}
 
 
 //@Single(binds = [RouterContext::class])

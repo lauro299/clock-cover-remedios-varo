@@ -1,6 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.dsl.KotlinCompile
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -26,10 +23,7 @@ kotlin {
     //targetHierarchy.default()
     androidTarget()
     jvm("desktop")
-    js(IR) {
-        browser()
-        binaries.executable()
-    }
+    wasmJs()
     sourceSets {
         val commonMain by getting {
             kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
@@ -67,8 +61,6 @@ kotlin {
                 api(libs.androidx.appcompat)
                 api(libs.androidx.core)
                 implementation(libs.ktor.jvm)
-                //implementation(libs.decompose.composeJetbrains)
-                //implementation(libs.decompose)
             }
         }
 
@@ -81,13 +73,7 @@ kotlin {
 
         val desktopTest by getting
 
-        val jsMain by getting {
-            dependencies {
-                api(compose.html.core)
-                implementation(libs.decompose)
-                implementation(libs.decompose.router)
-            }
-        }
+        val wasmJsMain by getting
     }
 
     explicitApi()
