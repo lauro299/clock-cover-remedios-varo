@@ -8,6 +8,7 @@ import com.example.common.features.simpleFeature.ui.HomeScreen
 import com.example.common.features.simpleFeature.ui.SettingsScreen
 import com.example.common.navigation.NavigationBind
 import com.example.common.navigation.ScreenDestination
+import com.example.common.navigation.navigationContent
 import io.github.xxfast.decompose.router.stack.RoutedContent
 import io.github.xxfast.decompose.router.stack.Router
 import io.github.xxfast.decompose.router.stack.rememberRouter
@@ -17,7 +18,9 @@ import org.koin.core.annotation.Single
 
 @Serializable
 public sealed class SimpleScreenDestination : ScreenDestination {
+    @Serializable
     public data object Home : SimpleScreenDestination()
+    @Serializable
     public data object Settings : SimpleScreenDestination()
 }
 
@@ -27,20 +30,17 @@ public sealed class SimpleScreenDestination : ScreenDestination {
 public class SimpleRootNavigationBind() : NavigationBind {
     @Composable
     override operator fun invoke(modifier: Modifier) {
-        val router: Router<SimpleScreenDestination> = rememberRouter(SimpleScreenDestination::class){
-            listOf(SimpleScreenDestination.Home)
-        }
-        RoutedContent(router) {
+        navigationContent<SimpleScreenDestination>(initialPage = SimpleScreenDestination.Home) {
             when (it) {
                 SimpleScreenDestination.Home -> {
                     HomeScreen {
-                        router.push(SimpleScreenDestination.Settings)
+                        goTo(SimpleScreenDestination.Settings)
                     }
                 }
 
                 SimpleScreenDestination.Settings -> {
                     SettingsScreen {
-                        router.pop()
+                        back()
                     }
                 }
             }

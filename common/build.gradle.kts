@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.kspGoogle)
     alias(libs.plugins.kotlin.serialization)
     id("com.android.library")
-    id("kotlin-parcelize")
+    //id("kotlin-parcelize")
 }
 
 group = "com.example"
@@ -28,6 +28,7 @@ kotlin {
     jvm("desktop")
     js(IR) {
         browser()
+        binaries.executable()
     }
     sourceSets {
         val commonMain by getting {
@@ -66,8 +67,8 @@ kotlin {
                 api(libs.androidx.appcompat)
                 api(libs.androidx.core)
                 implementation(libs.ktor.jvm)
-                implementation(libs.decompose.composeJetbrains)
-                implementation(libs.decompose)
+                //implementation(libs.decompose.composeJetbrains)
+                //implementation(libs.decompose)
             }
         }
 

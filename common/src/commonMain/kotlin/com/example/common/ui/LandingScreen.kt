@@ -16,7 +16,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.router.stack.replaceCurrent
+import com.example.common.features.secondFeature.navigation.SecondRootNavigationBind
+import com.example.common.features.simpleFeature.navigation.SimpleRootNavigationBind
 import com.example.common.navigation.NavigationBind
+import com.example.common.navigation.navigationContent
 import io.github.xxfast.decompose.router.stack.RoutedContent
 import io.github.xxfast.decompose.router.stack.Router
 import io.github.xxfast.decompose.router.stack.rememberRouter
@@ -26,9 +29,9 @@ import org.koin.core.qualifier.named
 
 @Composable
 public fun LandingScreen(
-    feature1: NavigationBind = koinInject(qualifier = named("SimpleRootNavigation")),
-    feature2: NavigationBind = koinInject(qualifier = named("SecondRootNavigation")),
-) {
+    //feature1: NavigationBind = koinInject(qualifier = named("SimpleRootNavigation")),
+    //feature2: NavigationBind = koinInject(qualifier = named("SecondRootNavigation")),
+){
     val router: Router<LandingScreenDestination> =
         rememberRouter(LandingScreenDestination::class) {
             listOf(LandingScreenDestination.Feature1)
@@ -66,11 +69,13 @@ public fun LandingScreen(
         RoutedContent(router = router) {
             when (it) {
                 LandingScreenDestination.Feature1 -> {
-                    feature1(modifier = Modifier.fillMaxSize())
+                    SimpleRootNavigationBind()(modifier = Modifier.fillMaxSize())
+                    //feature1(modifier = Modifier.fillMaxSize())
                 }
 
                 LandingScreenDestination.Feature2 -> {
-                    feature2(modifier = Modifier.fillMaxSize())
+                    SecondRootNavigationBind()(modifier = Modifier.fillMaxSize())
+                    //feature2(modifier = Modifier.fillMaxSize())
                 }
             }
         }
@@ -79,6 +84,6 @@ public fun LandingScreen(
 
 @Serializable
 public sealed class LandingScreenDestination : com.example.common.navigation.ScreenDestination {
-    public data object Feature1 : LandingScreenDestination()
-    public data object Feature2 : LandingScreenDestination()
+    @Serializable public data object Feature1 : LandingScreenDestination()
+    @Serializable public data object Feature2 : LandingScreenDestination()
 }
