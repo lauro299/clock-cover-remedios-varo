@@ -7,14 +7,13 @@ import androidx.compose.runtime.remember
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.router.stack.replaceCurrent
-import com.arkivanov.essenty.parcelable.Parcelable
 import com.example.common.navigation.NavigatorController
 import com.example.common.navigation.ScreenDestination
-import io.github.xxfast.decompose.router.Router
-import io.github.xxfast.decompose.router.rememberRouter
+import io.github.xxfast.decompose.router.stack.Router
+import io.github.xxfast.decompose.router.stack.rememberRouter
 import kotlin.reflect.KClass
 
-public fun <C> Router<C>.toLocalNavigator(): NavigatorController<C> where C : Parcelable, C : ScreenDestination {
+public fun <C> Router<C>.toLocalNavigator(): NavigatorController<C> where C : ScreenDestination {
     return object : NavigatorController<C> {
         override fun navigateTo(destination: C) {
             push(destination)
@@ -32,16 +31,12 @@ public fun <C> Router<C>.toLocalNavigator(): NavigatorController<C> where C : Pa
 }
 
 @Composable
-public fun <C> rememberRouterNavigator(
-    type: KClass<C>,
-    handleBackButton: Boolean = true,
-    initialStack: () -> List<C>,
-): Pair<Router<C>, NavigatorController<C>> where C : Parcelable, C : ScreenDestination {
-    val router: Router<C> = rememberRouter(
-        type = type,
-        initialStack = initialStack,
-        handleBackButton = handleBackButton
-    )
+public inline fun <reified C> rememberRouterNavigator(
+    initialStack: List<C>,
+): Pair<Router<C>, NavigatorController<C>> where C : ScreenDestination {
+    val router: Router<C> =
+        rememberRouter(type = C::class, initialStack = { initialStack })
+
     val navigator by remember { derivedStateOf { router.toLocalNavigator() } }
     return Pair(router, navigator)
 }
@@ -52,7 +47,7 @@ public fun <C> rememberRouterNavigator(
     key: Any,
     handleBackButton: Boolean = true,
     initialStack: () -> List<C>,
-): Pair<Router<C>, NavigatorController<C>> where C : Parcelable, C : ScreenDestination {
+): Pair<Router<C>, NavigatorController<C>> where  C : ScreenDestination {
     val router: Router<C> = rememberRouter(
         type = type,
         key = key,

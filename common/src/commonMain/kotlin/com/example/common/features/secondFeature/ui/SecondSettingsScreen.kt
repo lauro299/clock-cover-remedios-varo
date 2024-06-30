@@ -14,8 +14,8 @@ import org.koin.core.parameter.parametersOf
 @Composable
 public fun SecondSettingsScreen(modifier: Modifier = Modifier, goBack: () -> Unit) {
     val koin = getKoin()
-    val instance: SecondSettingsModel = rememberOnRoute(SecondSettingsModel::class) {
-        koin.get<SecondSettingsModel>(){ parametersOf(it) }
+    val instance: SecondSettingsModel = rememberOnRoute(SecondSettingsModel::class) { context ->
+        koin.get<SecondSettingsModel>() { parametersOf(context) }
     }
     Column(modifier) {
         Text("Settings component 2")
