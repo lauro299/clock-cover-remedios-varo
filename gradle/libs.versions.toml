@@ -5,7 +5,7 @@ kotlin-serialization = "1.6.2"
 kotlin-coroutine = "1.8.0"
 agp = "8.2.0"
 compose-version = "1.6.10"
-ktor= "3.0.0-wasm2"
+ktor = "3.0.0-wasm2"
 koin = "3.6.0-wasm-alpha2"
 koinKsp = "1.3.0"
 koinAnnotation = "1.3.0"
@@ -18,6 +18,8 @@ decompose-arkivanov = "3.0.0"
 decompose-extension = "3.0.0"
 decompose-router = "0.8.0"
 android-compileSdkVersion = "34"
+mockk = "1.13.11"
+kotest = "5.8.1"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -29,6 +31,7 @@ parcelize-arkivanov = { id = "com.arkivanov.parcelize.darwin", version.ref = "pa
 jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-version" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+test-kotest = { id = "io.kotest.multiplatform", version = "5.9.1" }
 
 
 [libraries]
@@ -57,3 +60,7 @@ kotlin-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.r
 kotlin-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutine" }
 #Compose
 compose-material3WindowSize = { module = "dev.chrisbanes.material3:material3-window-size-class-multiplatform", version = "0.5.0" }
+#test
+test-mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+test-kotesFrameWork = { module = "io.kotest:kotest-framework-engine", version.ref = "kotest" }
+test-kotestExtension-koin = { module = "io.kotest.extensions:kotest-extensions-koin", version = "1.3.0" }

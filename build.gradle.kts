@@ -21,4 +21,5 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.kspGoogle) apply false
     alias(libs.plugins.parcelize.arkivanov) apply false
+    alias(libs.plugins.test.kotest) apply false
 }

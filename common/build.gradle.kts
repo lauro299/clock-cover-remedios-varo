@@ -1,3 +1,4 @@
+import org.jetbrains.compose.compose
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -5,6 +6,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kspGoogle)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.test.kotest)
     id("com.android.library")
     //id("kotlin-parcelize")
 }
@@ -20,10 +22,12 @@ version = "1.0-SNAPSHOT"
 kotlin {
     jvmToolchain(17)
     kotlin.applyDefaultHierarchyTemplate()
-    //targetHierarchy.default()
     androidTarget()
     jvm("desktop")
-    wasmJs()
+    js{
+        browser()
+    }
+    //wasmJs()
     sourceSets {
         val commonMain by getting {
             kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
@@ -50,7 +54,12 @@ kotlin {
             dependencies {
                 implementation(kotlin("test"))
                 implementation(libs.koinTest)
+                implementation(compose.uiTest)
+                implementation(libs.test.kotesFrameWork)
+                implementation(libs.test.kotestExtension.koin)
+                //implementation(libs.test.mockk)
                 //implementation(compose("org.jetbrains.compose.ui:ui-test-junit4"))
+                //implementation(compose.desktop.uiTestJUnit4)
                 //implementation(compose.desktop.uiTestJUnit4)
                 //implementation(compose.desktop.currentOs)
             }
@@ -71,21 +80,31 @@ kotlin {
             }
         }
 
-        val desktopTest by getting
+        val desktopTest by getting{
+            dependencies{
+                implementation(libs.test.mockk)
+                implementation("io.kotest:kotest-runner-junit5:5.8.1")
+                //implementation("io.kotest:kotest-runner-junit5:"
+                implementation(compose.desktop.currentOs)
+                implementation("org.jetbrains.kotlin:kotlin-reflect:2.0.0")
+            }
+        }
 
-        val wasmJsMain by getting
+        val jsMain by getting
+
+        //val wasmJsMain by getting
     }
 
     explicitApi()
 }
 
 android {
-    compileSdk = 34
+    compileSdk = libs.versions.android.compileSdkVersion.get().toInt()
     namespace = "com.kmptemplate.common.android"
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     defaultConfig {
         minSdk = 24
-        targetSdk = 34
+        targetSdk = libs.versions.android.compileSdkVersion.get().toInt()
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
