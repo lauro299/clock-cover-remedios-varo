@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="common-js">
+    <output-path>/mnt/projects/code/kmp-template/common/build/libs</output-path>
+    <root id="archive" name="common-js.jar">
+      <element id="module-output" name="template-kmp.common.jsMain" />
+    </root>
+  </artifact>
+</component>
