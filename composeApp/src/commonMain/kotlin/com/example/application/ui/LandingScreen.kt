@@ -88,6 +88,6 @@ fun LandingScreen() {
 
 @Preview
 @Composable
-fun FeatureLandingScreenPreview() {
-    FeatureLandingScreen()
+fun LandingScreenPreview() {
+    LandingScreen()
 }

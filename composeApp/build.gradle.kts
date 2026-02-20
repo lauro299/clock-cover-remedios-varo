@@ -10,8 +10,6 @@ plugins {
     alias(libs.plugins.composeHotReload)
     alias(libs.plugins.koin.compiler)
     alias(libs.plugins.kotlinx.serialization)
-    //alias(libs.plugins.kspGoogle)
-    //alias(libs.plugins.kotlin.serialization)
     //alias(libs.plugins.test.kotest)
     //id("kotlin-parcelize")
 }

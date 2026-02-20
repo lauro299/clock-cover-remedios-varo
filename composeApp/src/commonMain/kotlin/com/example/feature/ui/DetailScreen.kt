@@ -16,7 +16,7 @@ fun DetailScreen(
 ) {
     Column(modifier = modifier) {
         Text(
-            "Subdetail data"
+            "Sub detail data"
         )
         Button(
             onClick = back,

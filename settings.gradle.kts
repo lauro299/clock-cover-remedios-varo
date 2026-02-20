@@ -1,3 +1,6 @@
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+rootProject.name = "template-kmp"
+
 pluginManagement {
     repositories {
         google()
@@ -9,8 +12,6 @@ pluginManagement {
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
-
-rootProject.name = "template-kmp"
 
 //include(":android")
 //include(":wasmJsApp")
