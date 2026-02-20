@@ -3,7 +3,6 @@ package com.example.feature.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -27,7 +26,7 @@ import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun LandingScreen() {
+fun FeatureLandingScreen() {
     Scaffold { paddingValues ->
         val backStack = rememberNavBackStack(configuration = config, Navigation.Home)
         val windowAdaptiveInfo = currentWindowAdaptiveInfo()

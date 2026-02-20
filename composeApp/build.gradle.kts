@@ -80,7 +80,10 @@ kotlin {
             implementation(libs.jetbrains.lifecycle.viewmodelNavigation3)
             // Serialization
             implementation(libs.kotlinx.serialization.json)
-
+            // Icons
+            implementation(libs.compose.material.icons.extended)
+            // Adaptative navigation bottom
+            implementation(libs.material3.adaptive.navigation.suite)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
