@@ -10,12 +10,14 @@ plugins {
     alias(libs.plugins.composeHotReload)
     alias(libs.plugins.koin.compiler)
     alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.kotest)
+    alias(libs.plugins.ksp)
     //alias(libs.plugins.test.kotest)
     //id("kotlin-parcelize")
 }
 
 //ksp {
-    //arg("KOIN_CONFIG_CHECK", "true")
+//arg("KOIN_CONFIG_CHECK", "true")
 //}
 
 kotlin {
@@ -85,10 +87,15 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotest.framework.engine)
+            implementation(libs.kotest.assertions.core)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
+        }
+        jvmTest.dependencies {
+            implementation(libs.kotest.runner.junit5)
         }
     }
 }
@@ -133,6 +140,13 @@ compose.desktop {
             packageName = "com.example"
             packageVersion = "1.0.0"
         }
+    }
+}
+
+tasks.named<Test>("jvmTest") {
+    useJUnitPlatform()
+    filter {
+        isFailOnNoMatchingTests = false
     }
 }
 //@OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
