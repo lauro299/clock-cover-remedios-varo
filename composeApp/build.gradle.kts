@@ -27,9 +27,8 @@ kotlin {
         namespace = "org.example.common.library"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
-        withHostTestBuilder {
-        }
-
+        /*withHostTestBuilder {
+        }*/
         withDeviceTestBuilder {
             sourceSetTreeName = "test"
         }.configure {
