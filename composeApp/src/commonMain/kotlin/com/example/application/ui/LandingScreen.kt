@@ -23,10 +23,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.application.AppKoinApplication
 import com.example.application.AppRoutes
 import com.example.application.config
 import com.example.feature.ui.FeatureLandingScreen
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.KoinApplicationPreview
 import template_kmp.composeapp.generated.resources.Res
 import template_kmp.composeapp.generated.resources.navigation_settings
 

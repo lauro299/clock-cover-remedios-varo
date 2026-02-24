@@ -10,7 +10,7 @@ Before any UI work, load the full reference with `/m3-expressive`.
 - All new M3 Expressive APIs require `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`
 - Every screen must adapt to Compact / Medium / Expanded window size classes
 - Canonical layout for multi-pane screens: `ListDetailPaneScaffold`, `SupportingPaneScaffold`, or `LazyVerticalGrid` (Feed)
-- Adaptive navigation: `NavigationBar` (Compact) → `NavigationRail` (Medium) → `PermanentNavigationDrawer` (Expanded). `NavigationSuiteScaffold` is not available in KMP — implement manually
+- Adaptive navigation: use `NavigationSuiteScaffold` (`org.jetbrains.compose.material3:material3-adaptive-navigation-suite`) — it auto-adapts to `NavigationBar` (Compact) / `NavigationRail` (Medium) / `NavigationDrawer` (Expanded)
 - Touch targets minimum 48×48dp (`minimumInteractiveComponentSize()`)
 - WCAG contrast: 4.5:1 text, 3:1 UI components
 - 80/20 rule: 80% standard M3, 20% expressive (key moments only)
@@ -24,7 +24,7 @@ Before any UI work, load the full reference with `/m3-expressive`.
 |-------|---------|---------|
 | UI | Compose Multiplatform | 1.10.0 |
 | Design | material3 | 1.10.0-alpha05 |
-| Navigation | Navigation3 | 1.0.0-alpha05 |
+| Navigation | Navigation3 | 1.0.0-alpha06 |
 | DI | Koin | 4.2.0-RC1 |
 | Language | Kotlin | 2.3.0 |
 
@@ -89,11 +89,29 @@ private fun ExampleScreenPreview() {
 
 ### Navigation3 route registration
 ```kotlin
-// In Navigation.kt
-@Serializable data object ExampleRoute
+// Routes — in AppRoutes.kt (sealed class : NavKey)
+@Serializable sealed class AppRoutes : NavKey {
+    @Serializable object Home : AppRoutes()
+}
 
-// In NavHost
-scene<ExampleRoute> { ExampleScreen() }
+// SavedStateConfiguration — required for Navigation3 serialization
+val config = SavedStateConfiguration {
+    serializersModule = SerializersModule {
+        polymorphic(NavKey::class) {
+            subclass(AppRoutes.Home::class, AppRoutes.Home.serializer())
+        }
+    }
+}
+
+// NavDisplay — replaces NavHost; entry<> replaces scene<>
+val backStack = rememberNavBackStack(configuration = config, AppRoutes.Home)
+NavDisplay(
+    backStack = backStack,
+    onBack = { backStack.removeLastOrNull() },
+    entryProvider = entryProvider {
+        entry<AppRoutes.Home> { HomeScreen() }
+    },
+)
 ```
 
 ### DI module registration

@@ -619,73 +619,59 @@ fun FeedScreen() {
 
 ### Adaptive Navigation (KMP)
 
-> **Note:** `NavigationSuiteScaffold` is **not yet available in Compose Multiplatform**. Implement manually with conditional logic.
+> **`NavigationSuiteScaffold` is available in Compose Multiplatform** via `org.jetbrains.compose.material3:material3-adaptive-navigation-suite` (already in `commonMain`). It automatically switches between `NavigationBar` (Compact), `NavigationRail` (Medium), and `NavigationDrawer` (Expanded) based on window size — **use this as the default**.
 
 ```kotlin
-@Composable
-fun AdaptiveNavigation(
-    selectedDestination: Destination,
-    onDestinationSelected: (Destination) -> Unit,
-    content: @Composable () -> Unit,
-) {
-    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
-    val isExpanded = windowSizeClass.windowWidthSizeClass == WindowWidthSizeClass.EXPANDED
-    val isMedium   = windowSizeClass.windowWidthSizeClass == WindowWidthSizeClass.MEDIUM
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 
-    when {
-        isExpanded -> {
-            // Navigation Drawer (permanent)
-            PermanentNavigationDrawer(
-                drawerContent = {
-                    PermanentDrawerSheet {
-                        Destinations.forEach { dest ->
-                            NavigationDrawerItem(
-                                label = { Text(dest.label) },
-                                icon = { Icon(dest.icon, dest.label) },
-                                selected = selectedDestination == dest,
-                                onClick = { onDestinationSelected(dest) },
-                            )
-                        }
-                    }
-                },
-                content = content,
-            )
-        }
-        isMedium -> {
-            // Navigation Rail
-            Row {
-                NavigationRail {
-                    Destinations.forEach { dest ->
-                        NavigationRailItem(
-                            icon = { Icon(dest.icon, dest.label) },
-                            label = { Text(dest.label) },
-                            selected = selectedDestination == dest,
-                            onClick = { onDestinationSelected(dest) },
-                        )
-                    }
-                }
-                content()
+@Composable
+fun LandingScreen() {
+    var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
+    val backStack = rememberNavBackStack(configuration = config, AppRoutes.Home)
+
+    NavigationSuiteScaffold(
+        navigationSuiteItems = {
+            destinations.forEachIndexed { index, dest ->
+                item(
+                    selected = selectedIndex == index,
+                    onClick = {
+                        selectedIndex = index
+                        backStack.add(dest.route)
+                    },
+                    icon = { Icon(dest.icon, contentDescription = dest.label) },
+                    label = { Text(dest.label) },
+                )
             }
-        }
-        else -> {
-            // Navigation Bar (Compact)
-            Scaffold(
-                bottomBar = {
-                    NavigationBar {
-                        Destinations.forEach { dest ->
-                            NavigationBarItem(
-                                icon = { Icon(dest.icon, dest.label) },
-                                label = { Text(dest.label) },
-                                selected = selectedDestination == dest,
-                                onClick = { onDestinationSelected(dest) },
-                            )
-                        }
-                    }
-                },
-                content = { padding -> Box(Modifier.padding(padding)) { content() } },
-            )
-        }
+        },
+    ) {
+        NavDisplay(
+            modifier = Modifier.fillMaxSize(),
+            backStack = backStack,
+            onBack = { backStack.removeLastOrNull() },
+            entryProvider = entryProvider {
+                entry<AppRoutes.Home> { HomeScreen() }
+                entry<AppRoutes.Settings> { SettingsScreen() }
+            },
+        )
     }
+}
+```
+
+**Dependency** (already included in this project's `commonMain`):
+```kotlin
+implementation("org.jetbrains.compose.material3:material3-adaptive-navigation-suite:1.11.0-alpha02")
+```
+
+**Manual implementation** (only if you need full control over each navigation component):
+```kotlin
+val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+val isExpanded = windowSizeClass.windowWidthSizeClass == WindowWidthSizeClass.EXPANDED
+val isMedium   = windowSizeClass.windowWidthSizeClass == WindowWidthSizeClass.MEDIUM
+
+when {
+    isExpanded -> PermanentNavigationDrawer(drawerContent = { /* items */ }) { content() }
+    isMedium   -> Row { NavigationRail { /* items */ }; content() }
+    else       -> Scaffold(bottomBar = { NavigationBar { /* items */ } }) { content() }
 }
 ```
 
@@ -930,7 +916,7 @@ Icon(Icons.Filled.Add, contentDescription = "Add new item")
 1. Read `references/components.md` → select appropriate components
 2. Read `references/foundations.md` → Layout → determine window size class strategy
 3. Pick canonical layout: **List-Detail** / **Supporting Pane** / **Feed** (see section above)
-4. Implement adaptive navigation (`NavigationBar`/`Rail`/`Drawer`) based on window size
+4. Implement adaptive navigation with `NavigationSuiteScaffold` (auto-adapts Bar/Rail/Drawer)
 5. Apply `MaterialExpressiveTheme` if not already wrapping the app
 6. Add `@OptIn(ExperimentalMaterial3ExpressiveApi::class)` where needed
 7. For expressive moments: identify key moment → apply one tactic (Color/Shape/Size/Motion/Containment)
@@ -1013,10 +999,14 @@ Single full-screen task              → Scaffold (no canonical layout)
 
 ### Navigation by Window Size
 ```
-Compact  (<600dp)  → NavigationBar (bottom)
-Medium   (600-840) → NavigationRail (side)
-Expanded (>840dp)  → PermanentNavigationDrawer
-Note: NavigationSuiteScaffold not yet available in KMP — implement manually
+Default: NavigationSuiteScaffold (handles Bar/Rail/Drawer automatically)
+  └─ Compact  (<600dp)  → NavigationBar (bottom)
+  └─ Medium   (600-840) → NavigationRail (side)
+  └─ Expanded (>840dp)  → NavigationDrawer
+  Dep: org.jetbrains.compose.material3:material3-adaptive-navigation-suite
+
+Manual (full control only):
+  Compact  → NavigationBar · Medium → NavigationRail · Expanded → PermanentNavigationDrawer
 ```
 
 ### Adaptive Grid Columns (Feed)
@@ -1057,7 +1047,7 @@ Full        9999  → pills, fully rounded
 - [ ] Expressive tactics applied to key moments only (FAB, hero, transitions)
 - [ ] Layout adapts at Compact / Medium / Expanded breakpoints
 - [ ] Canonical layout chosen based on content type (list-detail / supporting / feed)
-- [ ] Adaptive navigation: Bar / Rail / Drawer per window size
+- [ ] Adaptive navigation: `NavigationSuiteScaffold` (auto Bar/Rail/Drawer) or manual per window size
 - [ ] `AccessibilityManager.isAnimationEnabled` respected (reduce motion)
 - [ ] Touch targets ≥ 48×48dp (`minimumInteractiveComponentSize()`)
 - [ ] Color contrast WCAG 4.5:1 (text) / 3:1 (UI components)
