@@ -13,7 +13,6 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-//include(":android")
 //include(":wasmJsApp")
 //include(":jsApp")
 include(":composeApp")

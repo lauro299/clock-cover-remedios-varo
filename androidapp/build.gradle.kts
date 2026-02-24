@@ -1,7 +1,6 @@
 @file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
 import com.android.build.api.dsl.CommonExtension
-import org.gradle.kotlin.dsl.androidComponents
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.libs
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
@@ -9,7 +8,6 @@ import kotlin.apply
 
 plugins {
     alias(libs.plugins.androidApplication)
-    //alias(libs.plugins.androidLibrary)
     alias(libs.plugins.composeCompiler)
 }
 kotlin{
@@ -23,11 +21,6 @@ kotlin{
     compilerOptions {
         freeCompilerArgs.add("-Xskip-prerelease-check") //let publish with pre-release class
     }
-    /*androidComponents {
-        onVariants{ variant ->
-            val artifacts = variant.artifacts
-        }
-    }*/
     dependencies{
         implementation(projects.composeApp)
         implementation(libs.androidx.core.ktx)
@@ -43,28 +36,6 @@ commonExtension.apply {
         }
     }
 }
-/*kotlin {
-    compilerOptions {
-        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_3
-    }
-}*/
-/*kotlin {
-    dependencies {
-        implementation(projects.composeApp)
-        implementation(libs.androidx.core.ktx)
-        implementation(libs.androidx.activity.compose)
-        implementation(libs.androidx.lifecycle.runtimeCompose)
-        implementation(libs.compose.ui)
-        implementation(libs.compose.uiToolingPreview)
-        implementation(libs.compose.material3)
-        implementation(libs.compose.runtime)
-        testImplementation(libs.junit)
-        androidTestImplementation(libs.androidx.testExt.junit)
-        androidTestImplementation(libs.androidx.espresso.core)
-        testImplementation(libs.kotlinx.coroutinesSwing)
-    }
-}*/
-
 
 /*
 configure<ApplicationExtension> {
