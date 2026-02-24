@@ -9,7 +9,7 @@ import org.koin.plugin.module.dsl.koinConfiguration
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun App() {
+fun App() {
     KoinApplication(configuration = koinConfiguration<AppKoinApplication>()) {
         MaterialExpressiveTheme {
             LandingScreen()

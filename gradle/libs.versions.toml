@@ -1,7 +1,7 @@
 [versions]
 agp = "9.0.1"
 android-compileSdk = "36"
-android-minSdk = "24"
+android-minSdk = "26"
 android-targetSdk = "36"
 androidx-activity = "1.12.4"
 androidx-appcompat = "1.7.1"
@@ -48,6 +48,7 @@ compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMul
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koin" }
@@ -67,7 +68,7 @@ kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref 
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
-androidLibrary = { id = "com.android.library", version.ref = "agp" }
+androidLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 composeHotReload = { id = "org.jetbrains.compose.hot-reload", version.ref = "composeHotReload" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
@@ -78,79 +79,3 @@ kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", vers
 kotest = { id = "io.kotest", version.ref = "kotest-plugin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
-#[versions]
-#kotlin = "2.3.10"
-#kotlin-datetime = "0.7.1"
-#kotlin-serialization = "1.10.0"
-#kotlin-coroutine = "1.10.2"
-#kotlin-activity = "1.7.2"
-#agp = "8.2.0"
-#compose-version = "1.11.0-alpha02"
-#compose-runtime = "1.11.0-alpha03"
-#compose-ui = "1.11.0-alpha03"
-#compose-foundation = "1.11.0-alpha03"
-#compose-material = "1.11.0-alpha03"
-#compose-material3 = "1.5.0-alpha12"
-#compose-material3-adaptive = "1.3.0-alpha06"
-#compose-lifecycle = "2.10.0"
-#compose-navigation = "2.9.4"
-#compose-navigation3 = "1.1.0-alpha02"
-#compose-navigation-event = "1.0.1"
-#compose-savedstate = "1.4.0"
-#compose-window-core = "1.5.1"
-#ktor = "3.4.0"
-#koin = "4.1.1"
-#koinKsp = "1.3.0"
-#koinAnnotation = "2.3.1"
-#koinCompose = "1.2.0-Beta4"
-#kspGoogle = "2.3.6"
-## Decompose
-#android-compileSdkVersion = "36"
-#kotest = "6.1.3"
-#
-#[plugins]
-#android-application = { id = "com.android.application", version.ref = "agp" }
-#android-library = { id = "com.android.library", version.ref = "agp" }
-#kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
-#kspGoogle = { id = "com.google.devtools.ksp", version.ref = "kspGoogle" }
-#kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-#jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-version" }
-#kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
-#compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-#test-kotest = { id = "io.kotest.multiplatform", version = "5.9.1" }
-#
-#
-#[libraries]
-#ktor-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
-#ktor-jvm = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
-#koinCore = { module = "io.insert-koin:koin-core", version.ref = "koin" }
-#koinKspCompiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koinKsp" }
-#koinAnnotations = { module = "io.insert-koin:koin-annotations", version.ref = "koinAnnotation" }
-#koinCompose = { module = "io.insert-koin:koin-compose", version.ref = "koinCompose" }
-#koinTest = { module = "io.insert-koin:koin-test", version.ref = "koin" }
-#koinAndroid = { module = "io.insert-koin:koin-android", version.ref = "koin" }
-#androidx-appcompat = { module = "androidx.appcompat:appcompat", version = "1.6.1" }
-#androidx-core = { module = "androidx.core:core-ktx", version = "1.10.1" }
-#androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "kotlin-activity" }
-##Kotlin
-#kotlin-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlin-serialization" }
-#kotlin-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlin-serialization" }
-#kotlin-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlin-datetime" }
-#kotlin-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutine" }
-##Compose
-#compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-runtime" }
-#compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-ui" }
-#compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-foundation" }
-#compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose-material" }
-#compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
-#compose-material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "compose-material3-adaptive" }
-#compose-lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "compose-lifecycle" }
-#compose-lifecycle-runtime = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "compose-lifecycle" }
-#compose-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "compose-navigation" }
-#compose-navigation3 = { module = "org.jetbrains.androidx.navigation3:navigation3-runtime", version.ref = "compose-navigation3" }
-#compose-navigation-event = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "compose-navigation-event" }
-#compose-savedstate = { module = "org.jetbrains.androidx.savedstate:savedstate", version.ref = "compose-savedstate" }
-#compose-window-core = { module = "org.jetbrains.androidx.window:window-core", version.ref = "compose-window-core" }
-##test
-#test-kotesFrameWork = { module = "io.kotest:kotest-framework-engine", version.ref = "kotest" }
-#test-kotestExtension-koin = { module = "io.kotest.extensions:kotest-extensions-koin", version = "1.3.0" }

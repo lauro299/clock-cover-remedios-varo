@@ -1,10 +1,10 @@
+import com.android.build.api.dsl.CommonExtension
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.androidLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.composeHotReload)
@@ -12,8 +12,6 @@ plugins {
     alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.kotest)
     alias(libs.plugins.ksp)
-    //alias(libs.plugins.test.kotest)
-    //id("kotlin-parcelize")
 }
 
 //ksp {
@@ -25,13 +23,30 @@ kotlin {
         languageSettings.enableLanguageFeature("ExplicitBackingFields")
     }
 
-    androidTarget {
-        compilerOptions {
+    androidLibrary {
+        namespace = "org.example.common.library"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        withHostTestBuilder {
+        }
+
+        withDeviceTestBuilder {
+            sourceSetTreeName = "test"
+        }.configure {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+
+        androidResources {
+            enable = true
+        }
+        compilerOptions{
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
 
-    listOf(
+
+
+   /* listOf(
         iosArm64(),
         iosSimulatorArm64()
     ).forEach { iosTarget ->
@@ -39,7 +54,7 @@ kotlin {
             baseName = "ComposeApp"
             isStatic = true
         }
-    }
+    }*/
 
     jvm()
 
@@ -89,6 +104,7 @@ kotlin {
             implementation(libs.kotlin.test)
             implementation(libs.kotest.framework.engine)
             implementation(libs.kotest.assertions.core)
+            implementation(libs.kotlinx.coroutines.test)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
@@ -100,7 +116,7 @@ kotlin {
     }
 }
 
-android {
+/*androidLibrary {
     namespace = "org.example.project"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
@@ -125,10 +141,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-}
+}*/
 
 dependencies {
-    debugImplementation(libs.compose.uiTooling)
+    //debugImplementation(libs.compose.uiTooling)
+    //add(ksp(libs.androidx.ksp))
+    androidRuntimeClasspath(libs.compose.uiTooling)
 }
 
 compose.desktop {

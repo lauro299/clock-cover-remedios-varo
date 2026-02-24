@@ -9,6 +9,7 @@
         <option name="modules">
           <set>
             <option value="/mnt/projects/code/kmp-template" />
+            <option value="/mnt/projects/code/kmp-template/androidapp" />
             <option value="/mnt/projects/code/kmp-template/composeApp" />
           </set>
         </option>
