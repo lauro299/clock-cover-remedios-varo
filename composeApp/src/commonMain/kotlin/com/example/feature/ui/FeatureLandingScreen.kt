@@ -39,7 +39,7 @@ fun FeatureLandingScreen() {
             backStack = backStack,
             modifier = Modifier.padding(paddingValues = paddingValues),
             onBack = { backStack.removeLastOrNull() },
-            sceneStrategy = listDetailStrategy,
+            sceneStrategies = listOf(listDetailStrategy),
             entryProvider = entryProvider {
                 entry<Navigation.Home>(
                     metadata = ListDetailSceneStrategy.listPane(
