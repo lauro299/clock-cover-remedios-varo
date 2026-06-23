@@ -1,0 +1,3 @@
+- [x] Update `composeApp/build.gradle.kts` to use `compilerOptions` for `ExplicitBackingFields`
+- [x] Verify Gradle sync
+- [x] Verify build with `./gradlew :composeApp:assemble`

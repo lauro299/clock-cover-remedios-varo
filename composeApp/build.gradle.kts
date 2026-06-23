@@ -19,11 +19,11 @@ plugins {
 //}
 
 kotlin {
-    sourceSets.all {
-        languageSettings.enableLanguageFeature("ExplicitBackingFields")
+    compilerOptions {
+        freeCompilerArgs.add("-Xexplicit-backing-fields")
     }
 
-    androidLibrary {
+    android {
         namespace = "org.example.common.library"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -38,22 +38,21 @@ kotlin {
         androidResources {
             enable = true
         }
-        compilerOptions{
+        compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
 
 
-
-   /* listOf(
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
-            baseName = "ComposeApp"
-            isStatic = true
-        }
-    }*/
+    /* listOf(
+         iosArm64(),
+         iosSimulatorArm64()
+     ).forEach { iosTarget ->
+         iosTarget.binaries.framework {
+             baseName = "ComposeApp"
+             isStatic = true
+         }
+     }*/
 
     jvm()
 

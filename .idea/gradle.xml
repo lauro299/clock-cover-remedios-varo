@@ -8,9 +8,9 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="/mnt/projects/code/kmp-template" />
-            <option value="/mnt/projects/code/kmp-template/androidapp" />
-            <option value="/mnt/projects/code/kmp-template/composeApp" />
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/androidapp" />
+            <option value="$PROJECT_DIR$/composeApp" />
           </set>
         </option>
       </GradleProjectSettings>
