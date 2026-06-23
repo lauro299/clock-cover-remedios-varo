@@ -22,7 +22,7 @@ kotlin{
         freeCompilerArgs.add("-Xskip-prerelease-check") //let publish with pre-release class
     }
     dependencies{
-        implementation(projects.composeApp)
+        implementation(projects.library)
         implementation(libs.androidx.core.ktx)
         implementation(libs.androidx.activity.compose)
     }

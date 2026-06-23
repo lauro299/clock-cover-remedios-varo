@@ -1,3 +1,6 @@
-- [x] Update `composeApp/build.gradle.kts` to use `compilerOptions` for `ExplicitBackingFields`
-- [x] Verify Gradle sync
-- [x] Verify build with `./gradlew :composeApp:assemble`
+- [x] Create `desktopApp` module directory and `src` structure
+- [x] Move `Main.kt` from `composeApp` to `desktopApp`
+- [x] Create `desktopApp/build.gradle.kts`
+- [x] Update `settings.gradle.kts` to include `:desktopApp`
+- [x] Remove desktop application config from `composeApp/build.gradle.kts`
+- [x] Verify build and sync

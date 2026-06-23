@@ -2,16 +2,11 @@ package com.example.application.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuite
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,14 +18,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.example.application.AppKoinApplication
 import com.example.application.AppRoutes
 import com.example.application.config
 import com.example.feature.ui.FeatureLandingScreen
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.KoinApplicationPreview
-import template_kmp.composeapp.generated.resources.Res
-import template_kmp.composeapp.generated.resources.navigation_settings
+import template_kmp.library.generated.resources.Res
+import template_kmp.library.generated.resources.navigation_settings
 
 @Composable
 fun LandingScreen() {

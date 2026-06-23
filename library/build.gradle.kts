@@ -105,7 +105,6 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
         jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
         }
         jvmTest.dependencies {
@@ -116,18 +115,6 @@ kotlin {
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
-}
-
-compose.desktop {
-    application {
-        mainClass = "com.example.proyect.MainKt"
-
-        nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.example"
-            packageVersion = "1.0.0"
-        }
-    }
 }
 
 tasks.named<Test>("jvmTest") {

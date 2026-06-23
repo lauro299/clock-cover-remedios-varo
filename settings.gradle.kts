@@ -15,5 +15,6 @@ plugins {
 
 //include(":wasmJsApp")
 //include(":jsApp")
-include(":composeApp")
+include(":library")
 include(":androidapp")
+include(":desktopApp")
