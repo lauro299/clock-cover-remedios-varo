@@ -21,7 +21,7 @@ Read these as needed — they contain full design system documentation:
 
 | Reference | Path | When to Read |
 |-----------|------|--------------|
-| Foundations | `/home/lauro/Downloads/material-thinking/references/foundations.md` | Layout, accessibility, window size classes, canonical layouts, design tokens |
+| Foundations | `~/Downloads/material-thinking/references/foundations.md` | Layout, accessibility, window size classes, canonical layouts, design tokens |
 | Styles | `~/material-thinking/references/styles.md` | Color system, typography, elevation, shape scale, icons, motion |
 | Components | `~/material-thinking/references/components.md` | All 38 M3 components: usage, guidelines, selection guide |
 | M3 Expressive | `~/Downloads/material-thinking/references/m3-expressive.md` | Expressive motion tactics, shape morphing, 80/20 rule, implementation guidelines |
